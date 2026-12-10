@@ -1,0 +1,39 @@
+{
+  "expo": {
+    "name": "JapSadhna",
+    "slug": "japsadhna",
+    "version": "1.0.0",
+    "orientation": "default",
+    "scheme": "japsadhna",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "app.japsadhna.devotion"
+    },
+    "android": {
+      "package": "app.japsadhna.devotion"
+    },
+    "web": {
+      "bundler": "metro",
+      "name": "JapSadhna \u2013 A Journey of Devotion",
+      "favicon": "./assets/app-icon.png"
+    },
+    "plugins": [
+      "expo-notifications",
+      "expo-font",
+      [
+        "expo-audio",
+        {
+          "microphonePermission": false,
+          "recordAudioAndroid": false
+        }
+      ]
+    ],
+    "icon": "./assets/app-icon.png",
+    "splash": {
+      "image": "./assets/app-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#471b20"
+    }
+  }
+}
