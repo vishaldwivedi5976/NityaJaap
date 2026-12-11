@@ -3,6 +3,7 @@ import { View } from "react-native";
 import Svg, { Path, Circle, G } from "react-native-svg";
 const paths: Record<string, string> = {
   home: "M3 11 12 3l9 8 M5 10v11h5v-7h4v7h5V10",
+  "home-solid": "M3 11 12 3l9 8h-2v10h-5v-7h-4v7H5V11z",
   jap: "M14 4c5 3 5 10 1 13-3 3-10 1-11-3 M15 17l2 3m-1-1 3-2 3 4-4 2z",
   aarti:
     "M3 14h18c-1 5-5 7-9 7s-8-2-9-7z M7 11c3 1 5-2 4-5 3 2 3 5 6 5 M12 10c-2-2-1-5 2-8 0 3 3 4 2 7",

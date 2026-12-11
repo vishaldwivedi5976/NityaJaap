@@ -19,6 +19,7 @@ import {
   Tap,
   Heading,
   Entry,
+  GoldenArrow,
   fill,
   panel,
   row,
@@ -346,9 +347,7 @@ export function Home() {
                   {t(p.sub, p.subEn)}
                 </Txt>
               </View>
-              <View style={{ padding: 4 }}>
-                <Icon name="next" size={15} color="#ae854a" />
-              </View>
+              <GoldenArrow />
               <Corners ornate />
             </Tap>
           ))}

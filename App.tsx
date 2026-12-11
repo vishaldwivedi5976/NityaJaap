@@ -11,6 +11,7 @@ import {
 } from "react-native";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 import { useFonts } from "expo-font";
+import { LinearGradient } from "expo-linear-gradient";
 import { Home } from "./src/screens/Home";
 import { Library, Detail, DevotionalReader } from "./src/screens/Library";
 import { CounterScreen, Meditation } from "./src/screens/Practice";
@@ -34,27 +35,31 @@ const tabs = [
   { id: "aarti", hi: "आरती संग्रह", en: "Aarti Sangrah", icon: "aarti" },
   { id: "dhyan", hi: "ध्यान", en: "Dhyan", icon: "lotus" },
 ] as const;
+const bottomTabs = [
+  ...tabs,
+  { id: "settings", hi: "प्रोफ़ाइल", en: "Profile", icon: "user" },
+] as const;
+type BottomTab = (typeof bottomTabs)[number]["id"];
 const first: Route[] = [{ page: "home" }];
 function Tabs({
   active,
   select,
-  bottom = false,
-}: {
-  active: Tab;
-  select: (t: Tab) => void;
-  bottom?: boolean;
-}) {
+  bottom,
+}: (
+  | { active: Tab; select: (t: Tab) => void; bottom?: false }
+  | { active: BottomTab; select: (t: BottomTab) => void; bottom: true }
+)) {
   const { lang } = useStore();
   return (
     <View
       style={[row, { gap: bottom ? 0 : 7, justifyContent: "space-around" }]}
     >
-      {tabs.map((tab) => {
+      {(bottom ? bottomTabs : tabs).map((tab) => {
         const on = active === tab.id,
           color = bottom
             ? on
-              ? C.maroon
-              : "#8b7765"
+              ? "#ffe4a4"
+              : "#edbd66"
             : on
               ? "#ffdb97"
               : "#ebd5c3";
@@ -62,12 +67,16 @@ function Tabs({
           <Tap
             key={tab.id}
             selected={on}
-            onPress={() => select(tab.id)}
+            label={tab[lang]}
+            onPress={() => {
+              if (bottom) select(tab.id);
+              else if (tab.id !== "settings") select(tab.id);
+            }}
             style={{
               flex: bottom ? 1 : undefined,
               alignItems: "center",
               justifyContent: "center",
-              minHeight: bottom ? 60 : 40,
+              minHeight: bottom ? 58 : 40,
               flexDirection: bottom ? "column" : "row",
               gap: bottom ? 2 : 8,
               paddingHorizontal: bottom ? 2 : 13,
@@ -75,21 +84,15 @@ function Tabs({
               backgroundColor: on && !bottom ? "#663237" : "transparent",
             }}
           >
-            <Icon name={tab.icon} color={color} size={bottom ? 22 : 17} />
-            <Txt size={bottom ? 11 : 14} color={color} bold={on}>
+            <Icon
+              name={bottom && on && tab.id === "home" ? "home-solid" : tab.icon}
+              color={color}
+              fill={bottom && on && tab.id === "home"}
+              size={bottom ? 21 : 17}
+            />
+            <Txt size={bottom ? 10 : 14} color={color} bold={on} lines={bottom ? 1 : undefined}>
               {tab[lang]}
             </Txt>
-            {bottom && on && (
-              <View
-                style={{
-                  position: "absolute",
-                  top: 0,
-                  width: 28,
-                  height: 2,
-                  backgroundColor: C.gold,
-                }}
-              />
-            )}
           </Tap>
         );
       })}
@@ -362,12 +365,25 @@ function Shell() {
           <SafeAreaView
             edges={["bottom", "left", "right"]}
             style={{
-              borderTopWidth: 1,
-              borderColor: C.line,
-              backgroundColor: C.paper,
+              paddingHorizontal: 8,
+              paddingTop: 4,
+              paddingBottom: 4,
             }}
           >
-            <Tabs bottom active={active} select={select} />
+            <LinearGradient
+              colors={["#742317", "#4f100d", "#350909"]}
+              style={{ borderRadius: 22, borderWidth: 1, borderColor: C.gold, paddingHorizontal: 4 }}
+            >
+              <Tabs
+                bottom
+                active={route.page === "settings" ? "settings" : active}
+                select={(tab) => {
+                  if (tab !== "settings") select(tab);
+                  else if (route.page !== "settings") change([...first, { page: "settings" }]);
+                  else scroller.current?.scrollTo({ y: 0, animated: true });
+                }}
+              />
+            </LinearGradient>
           </SafeAreaView>
         )}
       </View>

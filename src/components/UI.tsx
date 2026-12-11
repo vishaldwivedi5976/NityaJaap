@@ -247,6 +247,17 @@ export function Choice({
     </Tap>
   );
 }
+export function GoldenArrow() {
+  return (
+    <View style={{ width: 28, height: 28, alignItems: "center", justifyContent: "center" }}>
+      <Image
+        source={require("../../assets/button-arrow.webp")}
+        style={{ width: 28, height: 28, position: "absolute" }}
+      />
+      <Icon name="next" size={14} color="#492410" />
+    </View>
+  );
+}
 export function Entry({
   image,
   title,
@@ -277,13 +288,7 @@ export function Entry({
           {subtitle}
         </Txt>
       </View>
-      <View style={{ width: 28, height: 28, alignItems: "center", justifyContent: "center" }}>
-        <Image
-          source={require("../../assets/button-arrow.webp")}
-          style={{ width: 28, height: 28, position: "absolute" }}
-        />
-        <Icon name="next" size={14} color="#492410" />
-      </View>
+      <GoldenArrow />
       <Corners ornate lotus={lotus} />
     </Tap>
   );
