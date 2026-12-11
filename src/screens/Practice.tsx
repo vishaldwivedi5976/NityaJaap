@@ -26,7 +26,7 @@ import {
   panel,
   row,
 } from "../components/UI";
-import { Icon, Mandala } from "../components/Art";
+import { Corners, Icon, Mandala } from "../components/Art";
 import { clockTime } from "../components/AudioTrack";
 import { audioTracks } from "../data/audio";
 
@@ -166,6 +166,7 @@ export function CounterScreen({ id }: { id: string }) {
         />
       </View>
       <View style={[panel, { alignItems: "center", padding: 17, gap: 12 }]}>
+        <Corners ornate />
         <Txt size={24} serif style={{ textAlign: "center" }}>
           {m.text}
         </Txt>
@@ -431,6 +432,7 @@ export function Meditation({ id }: { id: string }) {
         />
       </View>
       <View style={[panel, { alignItems: "center", padding: 16, gap: 13 }]}>
+        <Corners ornate />
         <View
           style={{
             height: 215,
@@ -527,6 +529,7 @@ export function Meditation({ id }: { id: string }) {
         {error && <Txt size={13}>{error}</Txt>}
         <View style={[row, { gap: 8 }]}>
           <Button
+            quiet={!end}
             icon={end ? "pause" : "play"}
             text={
               end

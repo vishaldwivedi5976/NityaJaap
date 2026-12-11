@@ -16,7 +16,7 @@ import {
   panel,
   row,
 } from "../components/UI";
-import { Icon } from "../components/Art";
+import { Corners, Icon } from "../components/Art";
 import { Calendar, useToday } from "./Home";
 const field = {
   borderWidth: 1,
@@ -79,6 +79,7 @@ export function Settings() {
       <Back onPress={back} />
       <Heading title={t("मेरी साधना", "My practice")} />
       <View style={[panel, { padding: 18, gap: 10 }]}>
+        <Corners ornate />
         <Txt serif size={20}>
           {t("नाम", "Name")}
         </Txt>
@@ -104,6 +105,7 @@ export function Settings() {
         />
       </View>
       <View style={[panel, { padding: 18, gap: 10 }]}>
+        <Corners ornate />
         <Txt serif size={20}>
           {t("भाषा", "Language")}
         </Txt>
@@ -125,6 +127,7 @@ export function Settings() {
         </View>
       </View>
       <View style={[panel, { padding: 18, gap: 10 }]}>
+        <Corners ornate />
         <Txt serif size={20}>
           {t("दैनिक स्मरण", "Daily reminder")}
         </Txt>
@@ -170,6 +173,7 @@ export function Settings() {
           onPress={() => go(p)}
           style={[panel, row, { padding: 15, gap: 12 }]}
         >
+          <Corners ornate />
           <Icon name={i ? "heart" : "history"} />
           <View style={{ flex: 1 }}>
             <Txt bold>
@@ -210,6 +214,7 @@ export function History() {
       <View style={[row, { gap: 8 }]}>
         {totals.map(([label, n]) => (
           <View key={label} style={[panel, { flex: 1, padding: 10 }]}>
+            <Corners ornate />
             <Txt serif size={28}>
               {n}
             </Txt>
@@ -230,6 +235,7 @@ export function History() {
         .reverse()
         .map((date) => (
           <View key={date} style={[panel, { padding: 15, gap: 7 }]}>
+            <Corners ornate />
             <Txt bold>
               {new Date(date + "T12:00:00").toLocaleDateString(
                 lang === "hi" ? "hi-IN" : "en-IN",
@@ -276,6 +282,7 @@ export function WeekScreen() {
         onPress={() => go("deity", d.id)}
       />
       <View style={[panel, { padding: 18, gap: 8 }]}>
+        <Corners ornate />
         <Txt serif size={24}>
           {m.text}
         </Txt>

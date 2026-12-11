@@ -106,17 +106,23 @@ export function Mandala({
     </Svg>
   );
 }
-export function Corners() {
+export function Corners({
+  ornate = false,
+  lotus = false,
+}: {
+  ornate?: boolean;
+  lotus?: boolean;
+}) {
   return (
     <View
       pointerEvents="none"
       style={{
         position: "absolute",
-        top: 9,
-        left: 9,
-        right: 9,
-        bottom: 9,
-        borderColor: "#d9ad6260",
+        top: ornate ? 2 : 9,
+        left: ornate ? 2 : 9,
+        right: ornate ? 2 : 9,
+        bottom: ornate ? 2 : 9,
+        borderColor: ornate ? "#d5ad6370" : "#d9ad6260",
         borderWidth: 1,
         borderRadius: 12,
       }}
@@ -140,18 +146,25 @@ export function Corners() {
           }}
         >
           <Svg
-            width={35}
-            height={35}
+            width={ornate ? 22 : 35}
+            height={ornate ? 22 : 35}
             viewBox="0 0 36 36"
             fill="none"
-            stroke="#d6aa63"
-            strokeWidth="1"
+            stroke={ornate ? "#b68033" : "#d6aa63"}
+            strokeWidth={ornate ? 1.6 : 1}
           >
             <Path d="M1 33V14Q1 1 14 1h19M4 25V14Q4 4 14 4h11M7 18Q17 20 18 7Q9 7 7 18z M8 8l7 7" />
             <Circle cx="24" cy="4" r="1.3" />
           </Svg>
         </View>
       ))}
+      {lotus && (
+        <View style={{ position: "absolute", alignSelf: "center", top: -11, backgroundColor: "#fffaf0" }}>
+          <Svg width={42} height={21} viewBox="0 0 42 21" fill="none" stroke="#b68033" strokeWidth={1.25}>
+            <Path d="M21 17C16 12 17 6 21 2C25 6 26 12 21 17ZM21 17C14 17 10 12 10 7C15 7 18 9 19 13M21 17C28 17 32 12 32 7C27 7 24 9 23 13M21 17Q14 21 8 14M21 17Q28 21 34 14M1 11L4 8L7 11L4 14ZM35 11L38 8L41 11L38 14Z" />
+          </Svg>
+        </View>
+      )}
     </View>
   );
 }

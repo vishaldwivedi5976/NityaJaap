@@ -11,7 +11,11 @@
       "bundleIdentifier": "app.japsadhna.devotion"
     },
     "android": {
-      "package": "app.japsadhna.devotion"
+      "package": "app.japsadhna.devotion",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundColor": "#100a0b"
+      }
     },
     "web": {
       "bundler": "metro",

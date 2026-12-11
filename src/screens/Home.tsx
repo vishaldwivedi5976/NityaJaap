@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { View, Image, ScrollView, useWindowDimensions } from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
+import Svg, { Circle } from "react-native-svg";
 import {
   byMantra,
   deities,
@@ -12,6 +13,7 @@ import {
 import { useStore } from "../services/state";
 import { useNav } from "../services/routes";
 import {
+  Button,
   C,
   Txt,
   Tap,
@@ -78,11 +80,11 @@ export function Calendar({
               flexGrow: 1,
               alignItems: "center",
               padding: 10,
-              borderColor: i === selected ? C.gold : C.line,
               backgroundColor: i === selected ? "#f9ebcc" : C.paper,
             },
           ]}
         >
+          <Corners ornate />
           <Image
             source={deities[week[i].id].image}
             style={{ height: 40, width: 40, borderRadius: 20 }}
@@ -113,6 +115,7 @@ export function Home() {
     day = week[index],
     d = deities[day.id],
     m = byMantra[day.id];
+  const isLakshmi = day.id === "lakshmi";
   const med = meditations.find((x) => x.id === day.dhyan)!,
     aarti = aartis.find((x) => x.id === d.id)!;
   const primary = Object.values(deities).slice(0, mobile ? 7 : 9);
@@ -179,19 +182,26 @@ export function Home() {
           }}
         >
           <View
-            style={{
-              position: "absolute",
-              right: 0,
-              top: 0,
-              bottom: 0,
-              width: mobile ? "71%" : "68%",
-            }}
+            style={[
+              { position: "absolute", top: 0 },
+              isLakshmi
+                ? { right: mobile ? "-25%" : 0, height: "100%", aspectRatio: 2 }
+                : { right: 0, bottom: 0, width: mobile ? "71%" : "68%" },
+            ]}
           >
             <Image
               source={pictures[day.id + "-hero"]}
               resizeMode="cover"
               style={{ width: "100%", height: "100%" }}
             />
+            {isLakshmi && !mobile && (
+              <LinearGradient
+                colors={["#40151b", "#40151b00"]}
+                start={{ x: 0, y: 0.5 }}
+                end={{ x: 1, y: 0.5 }}
+                style={{ ...fill, right: "78%" }}
+              />
+            )}
           </View>
           <LinearGradient
             colors={[
@@ -264,26 +274,11 @@ export function Home() {
                 { gap: mobile ? 10 : 18, marginTop: 14, flexWrap: "wrap" },
               ]}
             >
-              <Tap
+              <Button
                 onPress={() => go("counter", m.id)}
-                style={[
-                  row,
-                  {
-                    backgroundColor: "#efc77f",
-                    paddingHorizontal: 15,
-                    paddingVertical: 9,
-                    gap: 9,
-                    borderRadius: 8,
-                    minHeight: 43,
-                  },
-                ]}
-              >
-                <Icon name="jap" size={18} color="#4c251b" />
-                <Txt bold size={14} color="#4c251b">
-                  {t("जप आरंभ करें", "Start Jap")}
-                </Txt>
-                <Icon name="arrow" size={16} color="#4c251b" />
-              </Tap>
+                text={t("जप आरंभ करें", "Start Jap")}
+                icon="jap"
+              />
               <Txt size={12} color="#f6ddb2">
                 {t("१०८ जप", "108 chants")}
               </Txt>
@@ -328,18 +323,19 @@ export function Home() {
                 row,
                 {
                   flex: mobile ? undefined : 1,
-                  minHeight: mobile ? 86 : 110,
-                  overflow: "hidden",
-                  paddingRight: 13,
-                  gap: mobile ? 16 : 13,
+                  minHeight: 91,
+                  padding: 11,
+                  gap: 13,
+                  borderColor: C.gold,
                 },
               ]}
             >
               <Image
                 source={pictures[p.tab]}
                 style={{
-                  width: mobile ? 87 : "32%",
-                  height: mobile ? 87 : 110,
+                  width: 66,
+                  height: 66,
+                  borderRadius: 10,
                 }}
               />
               <View style={{ flex: 1 }}>
@@ -353,6 +349,7 @@ export function Home() {
               <View style={{ padding: 4 }}>
                 <Icon name="next" size={15} color="#ae854a" />
               </View>
+              <Corners ornate />
             </Tap>
           ))}
         </View>
@@ -396,6 +393,11 @@ export function Home() {
                   }}
                 />
               </View>
+              <View pointerEvents="none" style={{ position: "absolute", top: 0, width: mobile ? 66 : 81, height: mobile ? 66 : 81 }}>
+                <Svg width="100%" height="100%" viewBox="0 0 64 64">
+                  <Circle cx={32} cy={32} r={30.5} fill="none" stroke="#b68033" strokeWidth={1.2} strokeDasharray="1 3" />
+                </Svg>
+              </View>
               <Txt size={14} bold>
                 {x.short[lang]}
               </Txt>
@@ -412,6 +414,7 @@ export function Home() {
         <View style={{ flexDirection: mobile ? "column" : "row", gap: 12 }}>
           <View style={{ flex: 1 }}>
             <Entry
+              lotus
               image={pictures.aarti}
               title={aarti[lang]}
               subtitle={t("दिन की आरती", "Aarti of the day")}
@@ -435,7 +438,8 @@ export function Home() {
         <Heading title={t("साप्ताहिक भक्ति", "Weekly devotion")} />
         <Calendar selected={index} onSelect={(i) => go("deity", week[i].id)} />
       </View>
-      <View style={[panel, row, { padding: 17, gap: 14 }]}>
+      <View style={[panel, row, { padding: 17, gap: 14, borderColor: C.gold }]}>
+        <Corners ornate />
         <Icon name="book" color={C.orange} />
         <View style={{ flex: 1 }}>
           <Txt bold>{t("भक्ति परिचय", "Devotional insight")}</Txt>

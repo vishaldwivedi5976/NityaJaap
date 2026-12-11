@@ -1,3 +1,4 @@
+import { Corners } from "./Art";
 import React, { useState } from "react";
 import { View, Linking } from "react-native";
 import { usePlayer, usePlayerStatus } from "../services/player";
@@ -18,6 +19,7 @@ export function AudioTrack({ track }: { track: typeof audioTracks.ganesha }) {
     pos = status.currentTime || 0;
   return (
     <View style={[panel, { padding: 16, gap: 8 }]}>
+      <Corners ornate />
       <Txt bold>{track.title[lang]}</Txt>
       <View style={[row, { gap: 14 }]}>
         <Button

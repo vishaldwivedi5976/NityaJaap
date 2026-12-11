@@ -36,7 +36,7 @@ import {
   panel,
   row,
 } from "../components/UI";
-import { Icon } from "../components/Art";
+import { Corners, Icon } from "../components/Art";
 import { audioTracks } from "../data/audio";
 import { AudioTrack } from "../components/AudioTrack";
 type Item = {
@@ -49,6 +49,7 @@ type Item = {
   page: Page;
   key: string;
 };
+
 export function Library({
   page,
 }: {
@@ -155,6 +156,7 @@ export function Library({
         <Heading title={title} />
       )}
       <View style={[row, panel, { paddingHorizontal: 14, gap: 10 }]}>
+        <Corners ornate />
         <Icon name="search" size={19} />
         <TextInput
           value={query}
@@ -204,6 +206,7 @@ export function Library({
       </View>
       {!filtered.length && (
         <View style={[panel, { padding: 24 }]}>
+          <Corners ornate />
           <Txt>
             {query
               ? t("कोई परिणाम नहीं मिला।", "No matching results.")
@@ -249,6 +252,7 @@ export function DevotionalReader({ id }: { id: string }) {
           </View>
           {(["mantra", "shloka", "stotra"] as const).map((kind) => (
             <View key={kind} style={[panel, { padding: 18, gap: 6 }]}>
+              <Corners ornate />
               <Txt color={C.orange} size={13}>
                 {readingKinds[kind][lang]}
               </Txt>
@@ -321,8 +325,9 @@ export function Detail({
         <MantraHero mantra={m} />
       ) : (
         <>
-          <Back onPress={back} />
+          <Back onPress={back} compact={page === "lyrics"} />
           <View style={[panel, row, { padding: 14, gap: 15 }]}>
+            <Corners ornate />
             <Image
               source={d?.image ?? m.image}
               style={{
@@ -365,7 +370,8 @@ export function Detail({
                 : t("आरती पाठ", "Aarti lyrics")}
             </Txt>
             <Button
-              quiet
+              quiet={page === "chalisa"}
+              light={page === "lyrics"}
               icon="share"
               text={t("साझा करें", "Share")}
               onPress={share}
@@ -379,12 +385,11 @@ export function Detail({
             style={[
               panel,
               { padding: width < 500 ? 18 : 32, gap: 19, alignItems: "center" },
+              page === "lyrics" && { marginTop: 12, paddingTop: 25 },
             ]}
           >
-            <Icon
-              name={page === "chalisa" ? "book" : "aarti"}
-              color={C.orange}
-            />
+            <Corners ornate lotus={page === "lyrics"} />
+            {page === "chalisa" && <Icon name="book" color={C.orange} />}
             {("sections" in reading
               ? reading.sections
               : [{ title: null, verses: reading.lyrics }]

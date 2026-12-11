@@ -11,7 +11,7 @@ Install Node 22 or newer and run `npm ci` in the project directory. Use `npm run
 ## Practice and content
 
 - Home follows the device’s local weekday. The seven-day selector and weekly calendar let the reader explore other days.
-- The library contains 14 mantra categories, 12 Hindi aarti editions, 13 related chalisas and nine meditation practices. Mantras include transliteration and meanings. Aarti texts preserve each source edition’s wording and stanza order.
+- The library contains 14 mantra categories, 12 Hindi aarti editions, 13 related chalisas and nine meditation practices. Mantras include transliteration and meanings. Aarti readings retain the source stanzas and spell out sung refrains for recitation. The Vishnu aarti includes the traditional “तेरा तुझको अर्पण” verse documented by [Vermont Mandir](https://vermontmandir.org/aarti/om-jai-jagdish-hare/).
 - The jap counter stores each mantra’s current target and count. Resetting a mala retains the repetitions in daily and lifetime history. Completed meditation sessions appear in the same history.
 - The mobile app schedules local daily notifications. Browser reminders run while the tab is open. Optional spoken mantras use the device’s speech synthesizer. Meditation ambience is an original synthesized instrumental loop.
 - Favorites, settings, counts and completed sessions are stored on the device with AsyncStorage. Changing the interface language leaves the original devotional text intact.

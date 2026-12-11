@@ -11,7 +11,7 @@ import {
   Image,
   Platform,
 } from "react-native";
-import { Icon } from "./Art";
+import { Corners, Icon } from "./Art";
 import { useStore } from "../services/state";
 export const C = {
   bg: "#fbf5e9",
@@ -26,7 +26,7 @@ export const C = {
 export const row: ViewStyle = { flexDirection: "row", alignItems: "center" };
 export const panel: ViewStyle = {
   borderWidth: 1,
-  borderColor: C.line,
+  borderColor: C.gold,
   backgroundColor: C.paper,
   borderRadius: 14,
 };
@@ -112,6 +112,11 @@ export function Button({
   disabled?: boolean;
 }) {
   const color = quiet ? C.maroon : light ? "#492410" : "#fff7e3";
+  const artwork = quiet
+    ? require("../../assets/button-cream.webp")
+    : light
+      ? require("../../assets/button-gold.webp")
+      : require("../../assets/button-maroon.webp");
   return (
     <Tap
       onPress={onPress}
@@ -124,17 +129,16 @@ export function Button({
           minHeight: 44,
           paddingHorizontal: 18,
           paddingVertical: 7,
-          borderRadius: 10,
-          borderWidth: 1,
-          borderColor: quiet ? C.line : light ? "#efc780" : C.maroon,
-          backgroundColor: quiet ? C.paper : light ? "#efc477" : C.maroon,
         },
       ]}
     >
-      {icon && <Icon name={icon} size={18} color={color} />}
+      <View pointerEvents="none" style={StyleSheet.absoluteFill}>
+        <Image source={artwork} resizeMode="stretch" style={{ width: "100%", height: "100%" }} />
+      </View>
       <Txt bold size={15} color={color}>
         {text}
       </Txt>
+      {icon && <Icon name={icon} size={18} color={quiet || light ? "#784518" : "#f4cf83"} />}
     </Tap>
   );
 }
@@ -248,11 +252,13 @@ export function Entry({
   title,
   subtitle,
   onPress,
+  lotus = false,
 }: {
   image: number;
   title: string;
   subtitle: string;
   onPress: () => void;
+  lotus?: boolean;
 }) {
   return (
     <Tap
@@ -271,7 +277,14 @@ export function Entry({
           {subtitle}
         </Txt>
       </View>
-      <Icon name="next" size={16} />
+      <View style={{ width: 28, height: 28, alignItems: "center", justifyContent: "center" }}>
+        <Image
+          source={require("../../assets/button-arrow.webp")}
+          style={{ width: 28, height: 28, position: "absolute" }}
+        />
+        <Icon name="next" size={14} color="#492410" />
+      </View>
+      <Corners ornate lotus={lotus} />
     </Tap>
   );
 }
@@ -288,7 +301,13 @@ export function Fade({ children }: { children: React.ReactNode }) {
   }, [opacity]);
   return <Animated.View style={{ opacity }}>{children}</Animated.View>;
 }
-export function Back({ onPress }: { onPress: () => void }) {
+export function Back({
+  onPress,
+  compact = false,
+}: {
+  onPress: () => void;
+  compact?: boolean;
+}) {
   const { t } = useStore();
   return (
     <Tap
@@ -296,6 +315,7 @@ export function Back({ onPress }: { onPress: () => void }) {
       style={[
         row,
         { gap: 4, alignSelf: "flex-start", minHeight: 44, marginBottom: 6 },
+        compact && { marginBottom: -12 },
       ]}
     >
       <Icon name="back" size={16} />
